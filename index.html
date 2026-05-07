@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounting & Bookkeeping — Training & SOP Manual | Maars & Associates</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1b2a3b;
+  --ink-mid: #253c54;
+  --gold: #b07d2a;
+  --gold-light: #d4a040;
+  --gold-pale: #fdf6e8;
+  --cream: #fdfcf9;
+  --cream-dark: #f0ebe0;
+  --text: #1c1c1c;
+  --text-mid: #3a3a3a;
+  --text-light: #666;
+  --border: #d6cfc4;
+  --green: #185c30;
+  --green-light: #eaf5ef;
+  --red: #6b1010;
+  --red-light: #fdf0f0;
+  --amber: #7a4500;
+  --amber-light: #fff8e6;
+  --blue: #0f2d5c;
+  --blue-light: #e8f0fb;
+  --sidebar-w: 285px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);display:flex;min-height:100vh;}
+#sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--ink);position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sidebar-header{padding:22px 18px 18px;border-bottom:1px solid rgba(176,125,42,0.3);background:linear-gradient(160deg,#0d1a28 0%,#1b2a3b 100%);}
+.firm-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.logo-mark{width:36px;height:36px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Merriweather',serif;font-weight:900;color:var(--ink);font-size:15px;flex-shrink:0;}
+.firm-name{font-family:'Merriweather',serif;color:#fff;font-size:12.5px;font-weight:700;line-height:1.3;}
+.firm-name span{display:block;color:var(--gold-light);font-family:'Inter',sans-serif;font-size:10px;font-weight:400;letter-spacing:0.5px;}
+.doc-badge{background:rgba(176,125,42,0.2);border:1px solid rgba(176,125,42,0.4);border-radius:4px;padding:6px 10px;color:var(--gold-light);font-size:10px;font-weight:500;letter-spacing:0.3px;line-height:1.5;}
+.nav-section{padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.nav-section-title{padding:10px 18px 4px;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(176,125,42,0.6);}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;color:rgba(255,255,255,0.72);font-size:12.5px;font-weight:400;transition:all 0.18s;border-left:3px solid transparent;line-height:1.3;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-item.active{background:rgba(176,125,42,0.12);color:var(--gold-light);border-left-color:var(--gold);font-weight:500;}
+.nav-item .nav-num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);opacity:0.8;min-width:20px;}
+.sidebar-footer{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(176,125,42,0.2);font-size:10px;color:rgba(255,255,255,0.35);line-height:1.6;}
+#main{margin-left:var(--sidebar-w);flex:1;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:13px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-title{font-family:'Merriweather',serif;font-size:15px;color:var(--ink);font-weight:700;}
+.topbar-meta{display:flex;gap:12px;align-items:center;}
+.badge{padding:4px 10px;border-radius:20px;font-size:10.5px;font-weight:600;letter-spacing:0.3px;}
+.badge-fy{background:var(--ink);color:#fff;}
+.badge-dept{background:var(--gold);color:#fff;}
+.badge-level{background:var(--green-light);color:var(--green);border:1px solid #a8d5bc;}
+.content-area{padding:38px 48px 80px;max-width:960px;}
+.section{display:none;}.section.active{display:block;}
+.hero{background:linear-gradient(135deg,var(--ink) 0%,#2a4060 60%,#1b2a3b 100%);border-radius:12px;padding:38px 44px;margin-bottom:32px;position:relative;overflow:hidden;color:#fff;}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;border-radius:50%;border:40px solid rgba(176,125,42,0.12);}
+.hero-tag{display:inline-block;background:rgba(176,125,42,0.25);border:1px solid rgba(176,125,42,0.5);color:var(--gold-light);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px;}
+.hero h1{font-family:'Merriweather',serif;font-size:28px;font-weight:900;line-height:1.2;margin-bottom:12px;max-width:560px;}
+.hero p{font-size:13.5px;color:rgba(255,255,255,0.75);line-height:1.7;max-width:540px;margin-bottom:20px;}
+.hero-stats{display:flex;gap:28px;}
+.hero-stat-num{font-family:'Merriweather',serif;font-size:24px;font-weight:700;color:var(--gold-light);}
+.hero-stat-label{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:0.3px;margin-top:2px;}
+.card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:20px;}
+.card-title{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.card-title::before{content:'';width:3px;height:18px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:12px 0;}
+thead th{background:var(--ink);color:#fff;padding:10px 14px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.3px;}
+tbody tr:nth-child(even){background:#fafaf8;}
+tbody tr:hover{background:#f5f0e8;}
+tbody td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.alert{border-radius:8px;padding:13px 18px;margin:12px 0;font-size:13px;line-height:1.6;display:flex;gap:12px;align-items:flex-start;}
+.alert-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.alert-green{background:var(--green-light);border-left:4px solid var(--green);color:#1a4a2e;}
+.alert-red{background:var(--red-light);border-left:4px solid var(--red);color:#5a1010;}
+.alert-amber{background:var(--amber-light);border-left:4px solid var(--gold);color:var(--amber);}
+.alert-blue{background:var(--blue-light);border-left:4px solid var(--blue);color:#1a3070;}
+.steps{counter-reset:step;margin:14px 0;}
+.step{display:flex;gap:16px;margin-bottom:14px;align-items:flex-start;}
+.step::before{counter-increment:step;content:counter(step);width:28px;height:28px;background:var(--ink);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;flex-shrink:0;margin-top:2px;}
+.step-content h4{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.step-content p,.step-content ul{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.step-content ul{padding-left:16px;}
+.step-content ul li{margin-bottom:3px;}
+.checklist{list-style:none;margin:10px 0;}
+.checklist li{padding:7px 0 7px 28px;border-bottom:1px solid var(--cream-dark);font-size:13px;position:relative;color:var(--text-mid);line-height:1.5;}
+.checklist li::before{content:'☐';position:absolute;left:0;color:var(--gold);font-size:14px;}
+.provision{background:linear-gradient(135deg,#fdf6e8 0%,#fff 100%);border:1px solid #e0cfb0;border-radius:8px;padding:15px 20px;margin:10px 0;}
+.provision-ref{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);font-weight:500;margin-bottom:4px;letter-spacing:0.5px;}
+.provision-text{font-size:13px;color:var(--text-mid);line-height:1.65;}
+.case-study{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:24px;}
+.case-study-header{background:var(--ink);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;}
+.case-num{background:var(--gold);color:var(--ink);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.case-study-body{padding:20px 24px;background:#fff;}
+.case-section{margin-bottom:14px;}
+.case-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.case-section-label.problem{color:var(--red);}
+.case-section-label.approach{color:var(--blue);}
+.case-section-label.solution{color:var(--green);}
+.case-section-label.takeaway{color:var(--gold);}
+.case-section p{font-size:13px;line-height:1.65;color:var(--text-mid);}
+.qr-formula{background:var(--ink);color:var(--gold-light);font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:14px 18px;border-radius:6px;margin:8px 0;line-height:1.7;white-space:pre-wrap;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0;}
+ul.std{padding-left:20px;margin:8px 0;}
+ul.std li{font-size:13px;line-height:1.65;color:var(--text-mid);margin-bottom:4px;}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.highlight-box{background:linear-gradient(135deg,#fdf6e8,#fffdf5);border:1px solid #e0c97a;border-radius:8px;padding:15px 20px;margin:12px 0;font-size:13px;line-height:1.65;color:var(--text-mid);}
+.sh{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px;padding-bottom:18px;border-bottom:2px solid var(--cream-dark);}
+.sh-icon{width:48px;height:48px;background:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.sh h2{font-family:'Merriweather',serif;font-size:21px;color:var(--ink);font-weight:700;margin-bottom:4px;}
+.sh p{font-size:13px;color:var(--text-light);}
+/* Voucher type pills */
+.vtype{display:inline-block;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;margin:2px;}
+.vt-sales{background:#e8f5ee;color:#185c30;}
+.vt-purch{background:#e8f0fb;color:#0f2d5c;}
+.vt-rcpt{background:#fff8e6;color:#7a4500;}
+.vt-pymt{background:#fdf0f0;color:#6b1010;}
+.vt-jrnl{background:#f0e8fb;color:#4a1070;}
+.vt-ctra{background:#e8f8f8;color:#0a5050;}
+</style>
+</head>
+<body>
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="firm-logo">
+      <div class="logo-mark">M</div>
+      <div class="firm-name">CA Akash Agarwal<span>Maars & Associates, Chartered Accountants</span></div>
+    </div>
+    <div class="doc-badge">Accounting & Bookkeeping<br>Training & SOP Manual — FY 2025-26 / 26-27</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" onclick="showSection('s0',this)"><span class="nav-num">00</span> Introduction & Cover</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Foundation Modules</div>
+    <div class="nav-item" onclick="showSection('s1',this)"><span class="nav-num">01</span> Department Overview</div>
+    <div class="nav-item" onclick="showSection('s2',this)"><span class="nav-num">02</span> Conceptual Foundation</div>
+    <div class="nav-item" onclick="showSection('s3',this)"><span class="nav-num">03</span> Client Data Understanding</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Execution Modules</div>
+    <div class="nav-item" onclick="showSection('s4',this)"><span class="nav-num">04</span> Step-by-Step Workflow</div>
+    <div class="nav-item" onclick="showSection('s5',this)"><span class="nav-num">05</span> Compliance & Legal</div>
+    <div class="nav-item" onclick="showSection('s6',this)"><span class="nav-num">06</span> Working Formats & MIS</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Quality & Risk</div>
+    <div class="nav-item" onclick="showSection('s7',this)"><span class="nav-num">07</span> Error Handling & Risk Areas</div>
+    <div class="nav-item" onclick="showSection('s8',this)"><span class="nav-num">08</span> Review & Quality Control</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Advanced & Practice</div>
+    <div class="nav-item" onclick="showSection('s9',this)"><span class="nav-num">09</span> Advanced Level Knowledge</div>
+    <div class="nav-item" onclick="showSection('s10',this)"><span class="nav-num">10</span> Office SOP & Conduct</div>
+    <div class="nav-item" onclick="showSection('s11',this)"><span class="nav-num">11</span> Tools & Software</div>
+    <div class="nav-item" onclick="showSection('s12',this)"><span class="nav-num">12</span> Case Studies</div>
+    <div class="nav-item" onclick="showSection('s13',this)"><span class="nav-num">13</span> Quick Reference</div>
+  </div>
+  <div class="sidebar-footer">📞 8799999935 &nbsp;|&nbsp; Maars & Associates<br>Chartered Accountants, Surat<br><strong style="color:rgba(176,125,42,0.6);">Confidential — Internal Training Use Only</strong></div>
+</nav>
+
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-title">Accounting & Bookkeeping — Training & SOP</div>
+    <div class="topbar-meta">
+      <span class="badge badge-fy">FY 2025-26 / 26-27</span>
+      <span class="badge badge-dept">Accounts</span>
+      <span class="badge badge-level">All Levels</span>
+    </div>
+  </div>
+  <div class="content-area">
+
+<!-- S0: COVER -->
+<div class="section active" id="s0">
+  <div class="hero">
+    <div class="hero-tag">Internal Training Document — Department 04</div>
+    <h1>Accounting & Bookkeeping</h1>
+    <p>A complete Basic-to-Master training manual for daily accounting, voucher entry, bank reconciliation, ledger scrutiny, trial balance, and finalization of accounts — using Tally Prime and Excel. Built for SME, manufacturing, trading, and service sector clients of Maars & Associates.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Modules</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Voucher Types</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Case Studies</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">FY26</div><div class="hero-stat-label">Updated To</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Why Accounting is the Foundation of Everything</div>
+    <p style="font-size:13px;color:var(--text-mid);line-height:1.7;">Every compliance service the firm provides — GST, ITR, TDS, audit — rests entirely on the quality of the client's books of accounts. A poorly maintained ledger leads to wrong GST returns, incorrect ITR, missed TDS, and failed audits. The accounting team is the first line of quality control. Your books = client's compliance health = firm's reputation.</p>
+    <div class="two-col" style="margin-top:14px;">
+      <div class="alert alert-green" style="margin:0;"><div class="alert-icon">✅</div><div><strong>Good books:</strong> Clean GST reconciliation, accurate ITR, clean audit, happy client</div></div>
+      <div class="alert alert-red" style="margin:0;"><div class="alert-icon">🔴</div><div><strong>Bad books:</strong> GST notices, ITR mismatch, audit qualifications, client disputes</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Document Scope</div>
+    <table>
+      <thead><tr><th>Parameter</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Applicable FY</td><td>FY 2025-26 and FY 2026-27</td></tr>
+        <tr><td>Primary Standards</td><td>Companies Act 2013 (Schedule III); AS 1–29 (ICAI); Ind AS (listed entities); Income Tax Act (books of accounts u/s 44AA)</td></tr>
+        <tr><td>Software Focus</td><td>Tally Prime 5.x (primary); Excel (secondary / MIS)</td></tr>
+        <tr><td>Client Types Covered</td><td>Proprietorship, Partnership, Private Limited, LLP, Manufacturing, Trading, Service</td></tr>
+        <tr><td>Author</td><td>CA Akash Agarwal, Partner, Maars & Associates, Surat</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S1: DEPT OVERVIEW -->
+<div class="section" id="s1">
+  <div class="sh"><div class="sh-icon">📘</div><div><h2>Department Overview</h2><p>Scope, deliverables, client types, and legal requirements for books of accounts</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Scope of Accounting Department</div>
+    <table>
+      <thead><tr><th>Activity</th><th>Frequency</th><th>Who Handles</th></tr></thead>
+      <tbody>
+        <tr><td>Daily voucher entry (sales, purchases, receipts, payments)</td><td>Daily / Weekly</td><td>Article</td></tr>
+        <tr><td>Bank reconciliation statement (BRS)</td><td>Monthly</td><td>Article / Executive</td></tr>
+        <tr><td>Ledger scrutiny and cleaning</td><td>Monthly / Quarterly</td><td>Executive</td></tr>
+        <tr><td>GST ledger reconciliation (output / input vs return)</td><td>Monthly</td><td>Executive</td></tr>
+        <tr><td>TDS payable reconciliation</td><td>Monthly</td><td>Executive</td></tr>
+        <tr><td>Trial balance preparation and review</td><td>Monthly / Quarterly</td><td>Senior</td></tr>
+        <tr><td>Debtors / creditors ageing analysis</td><td>Monthly</td><td>Executive</td></tr>
+        <tr><td>Depreciation computation (IT Act + Companies Act)</td><td>Annual</td><td>Senior</td></tr>
+        <tr><td>Year-end closing entries and adjustments</td><td>Annual (March)</td><td>Senior</td></tr>
+        <tr><td>Finalization of P&L and Balance Sheet</td><td>Annual</td><td>Senior + Partner</td></tr>
+        <tr><td>MIS reports (revenue, expenses, cash flow)</td><td>Monthly / As needed</td><td>Executive / Senior</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Legal Requirement — Books of Accounts (Sec. 44AA, IT Act)</div>
+    <table>
+      <thead><tr><th>Taxpayer</th><th>Mandatory Books</th><th>Threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Specified professionals (CA, doctor, lawyer, architect, engineer)</td><td>Cash book, journal, ledger, bills of receipts/expenses</td><td>Income > ₹1.5L or receipts > ₹15L in any of 3 preceding years</td></tr>
+        <tr><td>Business (non-presumptive)</td><td>Cash book, journal, ledger + supporting vouchers</td><td>Turnover > ₹10L or income > ₹1.2L in any 3 preceding years (Rule 6F)</td></tr>
+        <tr><td>Companies (all)</td><td>Cash book, journals, ledgers — per Schedule III / Companies Act 2013</td><td>Mandatory — no threshold</td></tr>
+        <tr><td>Presumptive taxpayer (44AD/44ADA)</td><td>No mandatory books — but recommended</td><td>If opted out of presumptive — mandatory</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Retention Period:</strong> Books of accounts must be preserved for 6 years from end of relevant AY (Sec. 44AA). For pending assessment/appeal cases — until proceedings are completed. Advise all clients accordingly.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Accounting Standards Applicability</div>
+    <table>
+      <thead><tr><th>Entity Type</th><th>Applicable Framework</th><th>Key Standards</th></tr></thead>
+      <tbody>
+        <tr><td>Small companies / Proprietorship / Partnership</td><td>ICAI Accounting Standards (AS)</td><td>AS 1 (Disclosure of Policies), AS 2 (Inventories), AS 9 (Revenue), AS 22 (Taxes on Income), AS 26 (Intangibles)</td></tr>
+        <tr><td>Companies (non-listed, below Ind AS threshold)</td><td>Companies Act 2013 + ICAI AS</td><td>Schedule III format mandatory; AS 1–29 applicable</td></tr>
+        <tr><td>Companies (listed / net worth > ₹250Cr)</td><td>Ind AS (IFRS converged)</td><td>Ind AS 115 (Revenue), Ind AS 116 (Leases), Ind AS 109 (Financial Instruments)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S2: CONCEPTUAL FOUNDATION -->
+<div class="section" id="s2">
+  <div class="sh"><div class="sh-icon">🧠</div><div><h2>Conceptual Foundation</h2><p>Double-entry system, golden rules, voucher types, and chart of accounts</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Double-Entry Bookkeeping — The Core Principle</div>
+    <div class="alert alert-blue"><div class="alert-icon">💡</div><div><strong>Every business transaction has two equal and opposite effects.</strong> Every debit has a corresponding credit of the same amount. This is the fundamental principle. Tally enforces this automatically — but you must understand WHY an entry is what it is, not just enter it blindly.</div></div>
+    <div class="qr-formula">
+ACCOUNTING EQUATION:
+Assets = Liabilities + Capital (Owner's Equity)
+
+Every entry must keep this equation balanced.
+Debit side = Credit side — ALWAYS.
+
+Example:
+Purchased goods worth ₹50,000 on credit from Supplier A:
+  Dr. Purchases A/c        ₹50,000
+  Cr. Supplier A (Creditor) ₹50,000
+Effect: Asset (Stock) ↑ | Liability (Creditor) ↑ | Equation balanced ✓
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Golden Rules of Accounting</div>
+    <table>
+      <thead><tr><th>Account Type</th><th>Debit Rule</th><th>Credit Rule</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Personal Account</strong></td><td>Debit the Receiver</td><td>Credit the Giver</td><td>Debtors, Creditors, Capital, Loans, Partners' Capital</td></tr>
+        <tr><td><strong>Real Account</strong></td><td>Debit what comes in</td><td>Credit what goes out</td><td>Cash, Bank, Fixed Assets, Stock, Land, Building</td></tr>
+        <tr><td><strong>Nominal Account</strong></td><td>Debit all expenses & losses</td><td>Credit all incomes & gains</td><td>Rent, Salary, Commission, Interest, Sales, Purchases</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-green"><div class="alert-icon">✅</div><div><strong>Modern Approach (for Tally users):</strong> Think in terms of — Does this increase an asset/expense? → Debit. Does this increase a liability/income? → Credit. This is equivalent to the golden rules and more intuitive.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Voucher Types in Tally — When to Use What</div>
+    <table>
+      <thead><tr><th>Voucher Type</th><th>Shortcut</th><th>When to Use</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="vtype vt-sales">Sales</span></td><td>F8</td><td>Recording sales of goods/services to customers</td><td>Invoice issued to customer; GST collected</td></tr>
+        <tr><td><span class="vtype vt-purch">Purchase</span></td><td>F9</td><td>Recording purchase of goods/services from vendors</td><td>Purchase invoice received; GST paid as ITC</td></tr>
+        <tr><td><span class="vtype vt-rcpt">Receipt</span></td><td>F6</td><td>Money received — cash or bank</td><td>Customer payment received; loan received</td></tr>
+        <tr><td><span class="vtype vt-pymt">Payment</span></td><td>F5</td><td>Money paid — cash or bank</td><td>Expense paid; vendor payment; TDS deposit</td></tr>
+        <tr><td><span class="vtype vt-jrnl">Journal</span></td><td>F7</td><td>Non-cash / non-bank adjustments; provisions; depreciation</td><td>Depreciation entry; provisions; accruals; write-offs</td></tr>
+        <tr><td><span class="vtype vt-ctra">Contra</span></td><td>F4</td><td>Cash to bank or bank to cash transfers; inter-account transfers</td><td>Cash deposited to bank; cash withdrawn from ATM</td></tr>
+        <tr><td><span class="vtype vt-jrnl">Debit Note</span></td><td>Ctrl+F9</td><td>Purchase return; rate difference from supplier</td><td>Returning defective goods to supplier</td></tr>
+        <tr><td><span class="vtype vt-sales">Credit Note</span></td><td>Ctrl+F8</td><td>Sales return; discount to customer after invoice</td><td>Customer returns goods; credit note issued</td></tr>
+      </tbody>
+    </table>
+    <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Most Common Mistake:</strong> Using Journal for cash/bank transactions — these must use Payment or Receipt vouchers. Using Contra for bank-to-vendor payments — this must be Payment voucher. Wrong voucher type distorts cash book and GST reports.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Chart of Accounts — Standard Groups in Tally</div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px;">Balance Sheet Groups</strong>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Group</th><th>Nature</th></tr></thead>
+          <tbody>
+            <tr><td>Capital Account</td><td>Owner's capital, retained earnings</td></tr>
+            <tr><td>Loans (Liability)</td><td>Bank OD, term loans, unsecured loans</td></tr>
+            <tr><td>Current Liabilities</td><td>Sundry creditors, GST payable, TDS payable, salary payable</td></tr>
+            <tr><td>Fixed Assets</td><td>Land, building, plant, machinery, vehicles</td></tr>
+            <tr><td>Current Assets</td><td>Stock, sundry debtors, advance to vendors, cash, bank</td></tr>
+            <tr><td>Investments</td><td>FDs, shares, mutual funds held by entity</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <strong style="font-size:12px;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px;">P&L Groups</strong>
+        <table style="margin-top:8px;">
+          <thead><tr><th>Group</th><th>Nature</th></tr></thead>
+          <tbody>
+            <tr><td>Sales Accounts</td><td>Revenue from operations</td></tr>
+            <tr><td>Purchase Accounts</td><td>Cost of goods purchased</td></tr>
+            <tr><td>Direct Expenses</td><td>Freight in, packing, wages — production related</td></tr>
+            <tr><td>Indirect Expenses</td><td>Admin, selling, financial costs</td></tr>
+            <tr><td>Direct Income</td><td>Job work income, service receipts (primary)</td></tr>
+            <tr><td>Indirect Income</td><td>Interest received, commission, misc income</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3: CLIENT DATA -->
+<div class="section" id="s3">
+  <div class="sh"><div class="sh-icon">📂</div><div><h2>Client Data Understanding</h2><p>Documents to collect, how to read them, and data entry validation</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Monthly Documents Required from Client</div>
+    <table>
+      <thead><tr><th>#</th><th>Document</th><th>Purpose</th><th>Voucher Type</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Sales invoices (all — B2B and B2C)</td><td>Sales entry with GST</td><td>Sales</td></tr>
+        <tr><td>2</td><td>Purchase invoices (goods and services)</td><td>Purchase entry with ITC</td><td>Purchase</td></tr>
+        <tr><td>3</td><td>Bank statements (all accounts)</td><td>BRS + payment/receipt entries</td><td>Payment / Receipt / Contra</td></tr>
+        <tr><td>4</td><td>Cash book / petty cash register</td><td>Cash voucher entries</td><td>Payment / Receipt</td></tr>
+        <tr><td>5</td><td>Salary / wages register</td><td>Salary expense + TDS entry</td><td>Journal / Payment</td></tr>
+        <tr><td>6</td><td>Loan / EMI statements</td><td>Principal + interest split</td><td>Payment + Journal (interest)</td></tr>
+        <tr><td>7</td><td>Fixed asset purchase invoices</td><td>Capitalisation</td><td>Purchase (Asset group)</td></tr>
+        <tr><td>8</td><td>Credit / debit notes (sales returns)</td><td>Sales / purchase adjustment</td><td>Credit Note / Debit Note</td></tr>
+        <tr><td>9</td><td>Expense bills (rent, utilities, insurance)</td><td>Expense entries</td><td>Payment / Journal</td></tr>
+        <tr><td>10</td><td>TDS challan receipts</td><td>TDS payable adjustment</td><td>Payment (TDS ledger)</td></tr>
+        <tr><td>11</td><td>Stock statement (opening/closing)</td><td>Inventory update / COGS</td><td>Journal (if not stock module)</td></tr>
+        <tr><td>12</td><td>Advance payments made / received</td><td>Advance ledger management</td><td>Payment / Receipt</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How to Read a Purchase Invoice — Checklist</div>
+    <div class="steps">
+      <div class="step"><div class="step-content"><h4>Verify Supplier Details</h4><p>Supplier name, GSTIN, address on invoice. Match GSTIN format (15 alphanumeric, 2-digit state code first). Mismatch = ITC issue.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Identify Nature of Supply</h4><p>Goods or services? Intra-state (CGST+SGST) or inter-state (IGST)? Determines which GST heads to debit in Tally.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Verify Tax Computation</h4><p>Taxable value × rate = tax amount. Check CGST = SGST for intra-state. Check if RCM applicable (unregistered supplier = no GST charged = client pays RCM).</p></div></div>
+      <div class="step"><div class="step-content"><h4>ITC Eligibility Check</h4><p>Is this blocked u/s 17(5)? (Motor vehicle personal use, food, club, beauty treatment, etc.) — Do NOT take ITC. Is supplier GSTIN active? (Verify before entry).</p></div></div>
+      <div class="step"><div class="step-content"><h4>Expense Classification</h4><p>Which expense head? Capital or revenue? Direct or indirect? Correct ledger selection in Tally determines correct P&L and tax computation.</p></div></div>
+      <div class="step"><div class="step-content"><h4>TDS Applicability</h4><p>Is this a payment subject to TDS? (Professional fees > ₹30K = 194J; contractor > ₹30K = 194C; rent > ₹2.4L p.a. = 194I). If yes — pass TDS provision in Tally.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Red Flags in Client Data</div>
+    <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Invoices without GSTIN of supplier:</strong> Cannot claim ITC. Escalate to client — they must get a valid invoice from the supplier.</div></div>
+    <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Round-sum cash payments (₹50K, ₹1L, ₹2L) to vendors:</strong> Cash payment > ₹10,000 in a day for business expense = disallowed u/s 40A(3). Flag to client and senior immediately.</div></div>
+    <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Personal expenses in business accounts:</strong> Client mixing personal travel, household bills, personal insurance in company accounts. These must be identified, segregated, and posted to Drawings / Director's Loan account — not as business expenses.</div></div>
+    <div class="alert alert-amber"><div class="alert-icon">🟡</div><div><strong>Large deposits in bank not matching sales invoices:</strong> Could indicate unrecorded sales / cash receipts. Document and clarify with client. Never pass journal to balance the books without understanding the source.</div></div>
+  </div>
+</div>
+
+<!-- S4: WORKFLOW -->
+<div class="section" id="s4">
+  <div class="sh"><div class="sh-icon">⚙️</div><div><h2>Step-by-Step Execution Workflow</h2><p>Daily data entry, monthly close, and year-end finalization process</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Daily / Weekly Data Entry Workflow in Tally</div>
+    <div class="steps">
+      <div class="step"><div class="step-content"><h4>Receive and Sort Documents</h4><p>Sort all received documents by voucher type: Sales invoices → Sales; Purchase invoices → Purchase; Bank receipts/payments → Receipt/Payment. Date-wise sorting within each type.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Create / Verify Ledger Masters</h4><p>Before entering a new supplier or customer — create their ledger in Tally with correct: (a) Group allocation, (b) GSTIN, (c) State, (d) PAN. Wrong ledger group = Balance Sheet distortion.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Enter Vouchers in Tally</h4><ul><li>Sales vouchers: Date, party name, invoice number, item-wise or value-wise, GST auto-calculation (if tax ledgers configured), select GST nature</li><li>Purchase vouchers: Same as sales; link with GST ITC ledgers</li><li>Payment/Receipt: Select bank/cash ledger, counterparty, narration with reference (cheque no/bank ref)</li><li>Journal: Debit and credit ledgers with full narration explaining the entry</li></ul></div></div>
+      <div class="step"><div class="step-content"><h4>Narration is Mandatory</h4><p>Every voucher must have a meaningful narration. "Being payment to XYZ for invoice no. ABC dated DD-MM-YY" — not just "payment". Narrations are audit evidence and help in ledger scrutiny later.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Verify Entry Before Saving</h4><p>Check: Party name correct? Amount correct? Correct ledger heads used? Date correct (month, not just day)? GST amounts auto-computed correctly? Save only after visual check.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Monthly Closing Workflow</div>
+    <div class="steps">
+      <div class="step"><div class="step-content"><h4>Bank Reconciliation Statement (BRS)</h4><ul><li>Download bank statement for the month</li><li>In Tally: Banking → Bank Reconciliation → Select bank ledger</li><li>Match each bank entry with Tally entries. Mark as reconciled.</li><li>Unreconciled items: (a) In bank not in Tally = missed entries, (b) In Tally not in bank = timing differences (cheques issued not cleared)</li><li>BRS closing balance = Bank statement balance</li></ul></div></div>
+      <div class="step"><div class="step-content"><h4>GST Reconciliation</h4><ul><li>Tally GST Output Tax ledger balance = GSTR-3B output tax declared</li><li>Tally GST Input Tax (ITC) ledger balance = ITC claimed in GSTR-3B</li><li>Variance = timing differences or missed entries. Document every variance.</li></ul></div></div>
+      <div class="step"><div class="step-content"><h4>TDS Payable Reconciliation</h4><p>TDS Payable ledger in Tally should match: TDS deducted per payment register − TDS deposited via challan. Balance = TDS payable pending deposit. If >0 on 7th of month = late payment interest accrues.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Debtors / Creditors Ageing</h4><p>Tally: Display → Statements of Accounts → Outstandings → Receivables / Payables. Review all entries > 90 days. Flag for client action. Negative outstanding = credit note / advance not adjusted — resolve.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Trial Balance Review</h4><p>Tally: Display → Trial Balance. Check: Any ledger with abnormal balance (e.g., expense ledger with credit balance, income ledger with debit balance). These indicate wrong entries. Resolve before sending to senior.</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Year-End Finalization Workflow (March / April)</div>
+    <div class="steps">
+      <div class="step"><div class="step-content"><h4>All Monthly Work Up to Date</h4><p>Ensure all 12 months' data is entered, BRS done for all months, GST ledgers reconciled with returns, TDS ledgers clean. No pending entries.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Depreciation Entry</h4><p>Compute depreciation under both Companies Act (Schedule II — SLM or WDV) and Income Tax Act (Appendix I, Rule 5 — WDV). Pass journal entry: Dr. Depreciation A/c | Cr. Fixed Asset A/c (or Accumulated Depreciation). Prepare depreciation schedule as working paper.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Year-End Provisions and Accruals</h4><ul><li>Salary payable (if March salary paid in April): Dr. Salary | Cr. Salary Payable</li><li>Audit fees payable: Dr. Audit Fees | Cr. Audit Fees Payable</li><li>Interest accrued on FD: Dr. FD Interest Receivable | Cr. Interest Income</li><li>Closing stock entry: Dr. Closing Stock | Cr. Trading Account (if periodic inventory system)</li></ul></div></div>
+      <div class="step"><div class="step-content"><h4>Finalize P&L and Balance Sheet</h4><p>Tally: Display → Final Accounts → P&L Account / Balance Sheet. Verify: Gross profit % is consistent with industry norms and prior year. Net profit reconciles with advance tax paid. All schedule III disclosures complete for companies.</p></div></div>
+      <div class="step"><div class="step-content"><h4>Lock the Books</h4><p>After finalization and audit sign-off: In Tally → F11 Features → Set security and restrict voucher entry for closed periods. Prevent accidental modification of finalized data.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: COMPLIANCE & LEGAL -->
+<div class="section" id="s5">
+  <div class="sh"><div class="sh-icon">🧾</div><div><h2>Compliance & Legal Provisions</h2><p>Books maintenance requirements, Schedule III, and relevant accounting standards</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Schedule III — Companies Act 2013 (Balance Sheet Format)</div>
+    <div class="alert alert-blue"><div class="alert-icon">ℹ️</div><div>Schedule III prescribes the format for Balance Sheet and P&L for companies. All company clients must have financials in this format — not Tally's default format. Learn to map Tally output to Schedule III format.</div></div>
+    <table>
+      <thead><tr><th>Schedule III — Balance Sheet</th><th>Key Sub-headings</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Equity & Liabilities</strong></td><td>Shareholder's funds (Share capital + Reserves); Long-term borrowings; Deferred tax liability; Long-term provisions; Short-term borrowings; Trade payables; Other current liabilities; Short-term provisions</td></tr>
+        <tr><td><strong>Assets</strong></td><td>Tangible assets; Intangible assets; Capital WIP; Long-term investments; Deferred tax assets; Long-term loans & advances; Inventories; Trade receivables; Cash & bank; Short-term loans & advances; Other current assets</td></tr>
+      </tbody>
+    </table>
+    <div class="provision">
+      <div class="provision-ref">MSME Disclosure — Schedule III Amendment (2021-22, continuing)</div>
+      <div class="provision-text">Companies must disclose outstanding dues to MSME suppliers separately in Trade Payables schedule. MSME payments outstanding > 45 days must be separately identified. Collect MSME registration status from all vendors at year-end.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Key Accounting Standards — Practical Impact</div>
+    <table>
+      <thead><tr><th>AS / Ind AS</th><th>Topic</th><th>Practical Implication for Bookkeeper</th></tr></thead>
+      <tbody>
+        <tr><td>AS 1</td><td>Disclosure of Accounting Policies</td><td>Ensure consistency — same depreciation method, inventory valuation method year-on-year. Flag any change to senior.</td></tr>
+        <tr><td>AS 2</td><td>Valuation of Inventories</td><td>Inventory = lower of cost or NRV. Cost method: FIFO or Weighted Average — must be consistent. Do not accept client's arbitrary stock valuation.</td></tr>
+        <tr><td>AS 9</td><td>Revenue Recognition</td><td>Revenue recognised when goods/services delivered and right to receive is established — not when cash is received. Advance receipts = liability, not income, until delivery.</td></tr>
+        <tr><td>AS 22</td><td>Accounting for Taxes on Income</td><td>Deferred tax asset / liability arises due to timing differences between book P&L and taxable income. Relevant for companies — compute at year-end.</td></tr>
+        <tr><td>AS 26</td><td>Intangible Assets</td><td>Goodwill, software, patents — amortise over useful life. Do not keep in books indefinitely without amortisation.</td></tr>
+        <tr><td>Ind AS 116</td><td>Leases (for Ind AS companies)</td><td>Operating leases now on Balance Sheet as Right-of-Use asset + lease liability. Significant impact on companies with large lease obligations (office, warehouse).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S6: WORKING FORMATS -->
+<div class="section" id="s6">
+  <div class="sh"><div class="sh-icon">📊</div><div><h2>Working Formats & MIS</h2><p>BRS format, ledger scrutiny sheet, trial balance review, and MIS structure</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Bank Reconciliation Statement — Standard Format</div>
+    <p style="font-size:13px;color:var(--text-mid);margin-bottom:10px;">File: <span class="mono">CLIENT_BRS_MMYYYY.xlsx</span></p>
+    <div class="qr-formula">
+BANK RECONCILIATION STATEMENT
+Client: [Name]   Bank: [Bank Name / A/C No.]   Month: [Month Year]
+
+Balance as per Bank Statement (Closing)             ₹ XX,XX,XXX
+Add: Cheques issued but not yet cleared (List)      ₹  X,XX,XXX
+Less: Deposits in Tally not yet credited by bank    ₹ (X,XX,XXX)
+Less: Bank charges not yet entered in Tally         ₹    (X,XXX)
+Add: Interest credited by bank not in Tally         ₹      X,XXX
+                                                    ───────────
+Balance as per Tally Books (Bank Ledger)            ₹ XX,XX,XXX
+                                                    ═══════════
+Status: RECONCILED ✓  OR  Difference: ₹ XXXX (investigate)
+    </div>
+    <div class="alert alert-amber"><div class="alert-icon">⚠️</div><div><strong>Never pass a journal entry to "force" BRS to tally.</strong> Every difference must be investigated and explained. Unexplained differences indicate either missing entries or bank errors. Escalate to senior if BRS difference > ₹1,000 cannot be explained.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Ledger Scrutiny Checklist — Monthly</div>
+    <table>
+      <thead><tr><th>Ledger Type</th><th>What to Check</th><th>Red Flag</th></tr></thead>
+      <tbody>
+        <tr><td>Cash ledger</td><td>Never go below zero; daily closing balance > 0</td><td>Negative cash balance = wrong entry</td></tr>
+        <tr><td>Bank ledger</td><td>Agrees with BRS; no stale uncleared items > 6 months</td><td>Stale uncleared cheques = needs write-back or investigation</td></tr>
+        <tr><td>Debtors</td><td>No credit balance without explanation; ageing clean</td><td>Credit balance = advance received but not adjusted</td></tr>
+        <tr><td>Creditors</td><td>No debit balance without explanation</td><td>Debit balance = advance paid but not adjusted or purchase return not passed</td></tr>
+        <tr><td>GST Output</td><td>Matches GSTR-1 output; no unexplained entries</td><td>Entries directly in GST ledger without sales voucher = wrong</td></tr>
+        <tr><td>GST Input (ITC)</td><td>Matches GSTR-2B reconciled amount</td><td>ITC balance exceeding 2B amount = excess claim risk</td></tr>
+        <tr><td>TDS Payable</td><td>Clears to zero after deposit; no old balances</td><td>Old TDS payable balances = interest accruing</td></tr>
+        <tr><td>Capital / Drawings</td><td>Drawings correctly categorised; not mixed with expenses</td><td>Large unexplained drawings without client explanation = audit flag</td></tr>
+        <tr><td>Loans</td><td>Interest entries passed monthly; principal reduces with EMIs</td><td>Loan balance not reducing despite payments = interest not separated</td></tr>
+        <tr><td>Fixed Assets</td><td>Depreciation passed; no additions without invoice</td><td>Asset additions without corresponding purchase invoice = fabricated entry</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Monthly MIS Format — Management Report</div>
+    <table>
+      <thead><tr><th>MIS Tab</th><th>Content</th><th>Frequency</th></tr></thead>
+      <tbody>
+        <tr><td>Revenue Summary</td><td>Month-wise sales by category / unit / product; YTD vs budget vs prior year</td><td>Monthly</td></tr>
+        <tr><td>Expense Analysis</td><td>Fixed vs variable expenses; unusual spikes; ratio to revenue</td><td>Monthly</td></tr>
+        <tr><td>Gross Profit %</td><td>By product/segment; trend analysis; variance explanation</td><td>Monthly</td></tr>
+        <tr><td>Cash Flow Summary</td><td>Opening cash + receipts − payments = closing; operating vs financing split</td><td>Monthly</td></tr>
+        <tr><td>Debtors Ageing</td><td>0-30/30-60/60-90/90+ days; top 10 overdue customers</td><td>Monthly</td></tr>
+        <tr><td>Creditors Ageing</td><td>Amount due in 30/60/90 days; supplier-wise outstanding</td><td>Monthly</td></tr>
+        <tr><td>Working Capital Position</td><td>Current assets − Current liabilities; inventory days; debtor days; creditor days</td><td>Monthly</td></tr>
+        <tr><td>Compliance Dashboard</td><td>GST / TDS / PT filing status; advance tax due dates; ROC deadlines</td><td>Monthly</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S7: ERROR HANDLING -->
+<div class="section" id="s7">
+  <div class="sh"><div class="sh-icon">⚠️</div><div><h2>Error Handling & Risk Areas</h2><p>Common entry mistakes, audit flags, and how to correct wrong entries</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Top 15 Bookkeeping Mistakes — With Corrections</div>
+    <table>
+      <thead><tr><th>#</th><th>Mistake</th><th>Impact</th><th>Correction Method</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Posting purchase invoice as journal instead of purchase voucher</td><td>ITC not captured in GST purchase register; GSTR-2B recon fails</td><td>Delete journal; re-enter as Purchase voucher (F9) with GST ledgers</td></tr>
+        <tr><td>2</td><td>Using wrong expense ledger (e.g., freight booked under miscellaneous)</td><td>Wrong P&L classification; ratio analysis distorted</td><td>Pass rectification journal: Dr. correct ledger / Cr. wrong ledger</td></tr>
+        <tr><td>3</td><td>Cash payment to vendor > ₹10,000 entered without flagging 40A(3)</td><td>Expense disallowed in ITR; client's tax increases</td><td>Flag to client for future; note in working papers; inform senior for ITR computation</td></tr>
+        <tr><td>4</td><td>Advance to supplier posted as expense</td><td>Overstated expenses; supplier balance missing</td><td>Rectify: Dr. Supplier Advance A/c / Cr. Expense A/c; adjust when invoice received</td></tr>
+        <tr><td>5</td><td>Bank transfer between own accounts via Payment instead of Contra</td><td>Bank ledger balance wrong; BRS distorted</td><td>Delete Payment entry; pass Contra voucher (F4)</td></tr>
+        <tr><td>6</td><td>Loan EMI posted as single payment to loan account</td><td>Interest expense not captured; P&L understated</td><td>Split EMI: Dr. Loan A/c (principal) + Dr. Interest A/c / Cr. Bank</td></tr>
+        <tr><td>7</td><td>Personal expense of proprietor booked as business expense</td><td>Overstated expenses; tax risk for client</td><td>Rectify: Dr. Drawings A/c / Cr. Expense A/c</td></tr>
+        <tr><td>8</td><td>Capital expenditure (machinery) booked as revenue expense</td><td>Understated profit; wrong depreciation; wrong asset block</td><td>Reverse expense entry; capitalise to Fixed Asset ledger; compute depreciation</td></tr>
+        <tr><td>9</td><td>Wrong party name in sales voucher (similar names)</td><td>Debtor balance wrong; collection follow-up fails</td><td>Pass credit note against wrong party; pass fresh sales to correct party</td></tr>
+        <tr><td>10</td><td>Duplicate entry of same invoice</td><td>Sales / purchases overstated; GST liability doubled</td><td>Verify by searching invoice number in Tally; delete duplicate; check 26AS for duplication in TDS</td></tr>
+        <tr><td>11</td><td>Salary TDS not passed as provision (separate from payment)</td><td>TDS payable not reflected; compliance gap in Tally</td><td>Pass Journal: Dr. Salary / Cr. Salary Payable + Dr. Salary Payable / Cr. TDS Payable + Cr. Bank (net)</td></tr>
+        <tr><td>12</td><td>Closing stock not updated in Tally</td><td>Wrong gross profit; wrong income tax computation</td><td>Pass year-end stock entry; obtain physical stock count + valuation from client</td></tr>
+        <tr><td>13</td><td>GST RCM liability not passed</td><td>Underreported output tax; GSTR-3B wrong</td><td>Pass journal: Dr. RCM Input (if eligible) / Dr. RCM expense / Cr. RCM Output (payable). Report in GSTR-3B 3.1(d).</td></tr>
+        <tr><td>14</td><td>Depreciation not passed for the year</td><td>Profit overstated; asset value inflated; wrong ITR</td><td>Compute and pass depreciation in March; update fixed asset register</td></tr>
+        <tr><td>15</td><td>Wrong date entry (Jan instead of June for a June transaction)</td><td>GST return for wrong month affected; BRS fails</td><td>Alter voucher date in Tally; re-check GST report for affected months</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How to Correct Entries in Tally</div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:13px;color:var(--ink);">Method 1: Alter / Edit Voucher</strong>
+        <p style="font-size:13px;color:var(--text-mid);margin-top:6px;line-height:1.65;">Open the voucher (Ctrl+Enter on entry in ledger) → Alter → Make corrections → Save. Use for simple corrections in amount, narration, date within the same period — if books are not finalised or audited.</p>
+      </div>
+      <div>
+        <strong style="font-size:13px;color:var(--ink);">Method 2: Rectification Journal Entry</strong>
+        <p style="font-size:13px;color:var(--text-mid);margin-top:6px;line-height:1.65;">For corrections in finalised periods — NEVER alter old entries. Pass a fresh journal entry reversing the wrong entry and posting the correct one. Narration must explain the original error and correction. Creates a clear audit trail.</p>
+      </div>
+    </div>
+    <div class="alert alert-red"><div class="alert-icon">🔴</div><div><strong>Golden Rule:</strong> Never delete or alter a voucher after the monthly trial balance has been signed off or shared with client. Always pass reversal + correction entries to maintain audit trail.</div></div>
+  </div>
+</div>
+
+<!-- S8: REVIEW & QC -->
+<div class="section" id="s8">
+  <div class="sh"><div class="sh-icon">🔍</div><div><h2>Review & Quality Control</h2><p>Pre-close checklist, trial balance review, and maker-checker system</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Monthly Books Close — QC Checklist</div>
+    <ul class="checklist">
+      <li>All sales invoices for the month entered in Tally (count matches client invoice register)</li>
+      <li>All purchase invoices entered; ITC correctly captured in GST input ledgers</li>
+      <li>All bank entries posted; BRS completed and tallied</li>
+      <li>Cash ledger shows no negative balance on any date</li>
+      <li>GST output ledger matches GSTR-1 output tax for the month</li>
+      <li>GST input ledger matches 2B reconciled ITC for the month</li>
+      <li>TDS payable ledger reflects correct balance; deposits matched with challans</li>
+      <li>No ledger with abnormal balance (expense with credit / income with debit) — unexplained</li>
+      <li>Debtors / Creditors — no entries older than 6 months without resolution note</li>
+      <li>BRS, GST recon, and TDS recon workings filed in client folder</li>
+      <li>Trial balance reviewed by senior; gross profit % within expected range</li>
+      <li>Monthly MIS prepared and sent to client (if Virtual CFO engagement)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Maker–Checker Matrix — Accounting</div>
+    <table>
+      <thead><tr><th>Activity</th><th>Maker</th><th>Checker</th><th>Final Authority</th></tr></thead>
+      <tbody>
+        <tr><td>Daily voucher entry</td><td>Article</td><td>Executive (spot check 20%)</td><td>—</td></tr>
+        <tr><td>Bank reconciliation</td><td>Article / Executive</td><td>Senior</td><td>—</td></tr>
+        <tr><td>Ledger scrutiny</td><td>Executive</td><td>Senior</td><td>—</td></tr>
+        <tr><td>Trial balance review</td><td>Senior</td><td>Partner (quarterly)</td><td>—</td></tr>
+        <tr><td>Year-end adjustments</td><td>Senior</td><td>Partner</td><td>Partner sign-off</td></tr>
+        <tr><td>Finalized P&L / BS</td><td>Senior</td><td>Partner</td><td>Partner</td></tr>
+        <tr><td>MIS report preparation</td><td>Executive</td><td>Senior</td><td>Partner reviews Virtual CFO MIS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- S9: ADVANCED -->
+<div class="section" id="s9">
+  <div class="sh"><div class="sh-icon">📈</div><div><h2>Advanced Level Knowledge</h2><p>Deferred tax, related party transactions, consolidation basics, and Virtual CFO</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Deferred Tax (AS 22) — Practical Application</div>
+    <div class="alert alert-blue"><div class="alert-icon">ℹ️</div><div><strong>Concept:</strong> Book profit ≠ Taxable profit due to timing differences (e.g., different depreciation rates). Deferred Tax Liability (DTL) arises when taxable profit < book profit in current year (tax paid later). Deferred Tax Asset (DTA) arises when taxable profit > book profit (tax saved now, paid later). Only relevant for companies — not partnerships or proprietorships.</div></div>
+    <div class="qr-formula">
+DTL / DTA = Timing Difference × Tax Rate (applicable for the entity)
+
+Example (Depreciation timing difference):
+Book Depreciation (SLM)    : ₹1,00,000
+IT Depreciation (WDV 15%)  : ₹1,50,000
+Timing Difference          : ₹50,000 (IT higher → taxable income lower now → will be higher later)
+DTL = ₹50,000 × 25% (tax rate) = ₹12,500
+
+Journal: Dr. Tax Expense (P&L) ₹12,500 / Cr. Deferred Tax Liability ₹12,500
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Related Party Transactions — Disclosure Requirements</div>
+    <ul class="std">
+      <li><strong>Who is a related party:</strong> Directors and their relatives; promoters/shareholders holding > 20%; subsidiaries/associates; enterprises where director has significant influence; KMP (Key Managerial Personnel).</li>
+      <li><strong>Disclosures required (AS 18 / Ind AS 24):</strong> Nature of relationship; transactions during the year (sales, purchases, loans, guarantees); outstanding balances. Must be disclosed in financial statement notes.</li>
+      <li><strong>Practical step:</strong> At year-end, prepare a related party transaction schedule. Collect details from client about all transactions with family members, group companies, and directors. Do not rely on client proactively disclosing — ask explicitly.</li>
+      <li><strong>Tax angle:</strong> Transactions at non-arm's length with related parties may attract Sec. 40A(2) disallowance (excessive payment to related party). Flag to partner if payments to relatives appear inflated.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Virtual CFO Accounting — Additional Responsibilities</div>
+    <ul class="std">
+      <li><strong>Budget vs Actual tracking:</strong> Maintain monthly budget in Excel; compare with Tally actuals; report variance with reasons to management.</li>
+      <li><strong>Working capital monitoring:</strong> Track debtor days, creditor days, inventory days monthly. Alert client when working capital cycle is stretching.</li>
+      <li><strong>Cash flow forecast:</strong> Project next 3-month cash inflows/outflows based on order book, payment terms, and recurring commitments. Present shortfalls proactively.</li>
+      <li><strong>Lender-ready MIS:</strong> Banks and NBFCs ask for stock statements, book debts statements, and monthly P&L regularly. Maintain formats that can be generated from Tally within 24 hours of request.</li>
+      <li><strong>Audit readiness:</strong> Maintain a monthly "audit file" with all vouchers, BRS, GST recon, TDS recon, and ledger scrutiny notes. Year-end audit should find zero surprises.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- S10: OFFICE SOP -->
+<div class="section" id="s10">
+  <div class="sh"><div class="sh-icon">🧑‍💼</div><div><h2>Practical Office SOP</h2><p>Daily schedule, client communication, Tally file management</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Weekly Work Schedule — Accounting Staff</div>
+    <table>
+      <thead><tr><th>Day</th><th>Activity</th><th>Responsible</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>Collect previous week's documents from all assigned clients; sort and date-stamp</td><td>Article</td></tr>
+        <tr><td>Mon–Wed</td><td>Voucher entry for the week; BRS update for bank transactions</td><td>Article</td></tr>
+        <tr><td>Thursday</td><td>Ledger scrutiny for entered vouchers; resolve query list; send queries to client</td><td>Executive</td></tr>
+        <tr><td>Friday</td><td>Senior review of weekly entries; update compliance tracker; send weekly status to client (Virtual CFO)</td><td>Executive + Senior</td></tr>
+        <tr><td>Month-end (last week)</td><td>BRS, GST recon, TDS recon, trial balance review, MIS preparation</td><td>Executive + Senior</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tally Company File Management</div>
+    <div class="provision">
+      <div class="provision-ref">Tally Data Backup Protocol</div>
+      <div class="provision-text">Backup every client's Tally company data weekly. Tally → F12 → Data Management → Backup. Save to: (a) Local server, (b) Cloud/shared drive. Naming: <span class="mono">CLIENT_Tally_Backup_DDMMYYYY.zip</span>. Monthly backup retained permanently. Weekly backup — keep last 4 weeks only.</div>
+    </div>
+    <div class="provision">
+      <div class="provision-ref">Folder Structure</div>
+      <div class="provision-text mono">
+        Clients/[CLIENT_NAME]/Accounts/<br>
+        └── FY_2025-26/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── Vouchers/ (month-wise: Apr25, May25...)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── BRS/ (CLIENT_BRS_Apr25.xlsx...)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── Ledger_Scrutiny/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── GST_Recon/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── TDS_Recon/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── Trial_Balance/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;├── MIS_Reports/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;└── Finalization/<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── PL_FY2526.pdf<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── BS_FY2526.pdf
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S11: TOOLS -->
+<div class="section" id="s11">
+  <div class="sh"><div class="sh-icon">🧭</div><div><h2>Tools & Software</h2><p>Tally Prime tips, Excel for accounting, and automation</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Tally Prime — Essential Navigation & Shortcuts</div>
+    <table>
+      <thead><tr><th>Task</th><th>Shortcut / Path</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Create Ledger</td><td>Gateway → Accounts Info → Ledgers → Create (Alt+C from anywhere)</td><td>Always select correct group; set GST details for party ledgers</td></tr>
+        <tr><td>Enter Sales voucher</td><td>Gateway → Accounting Vouchers → F8</td><td>Enable GST invoicing; use item invoice for itemised billing</td></tr>
+        <tr><td>Bank Reconciliation</td><td>Gateway → Banking → Bank Reconciliation</td><td>Import bank statement XML for auto-reconciliation in Tally Prime</td></tr>
+        <tr><td>GST Reports</td><td>Gateway → GST → GSTR-1 / GSTR-2 / GSTR-3B</td><td>Always verify Tally GST report vs manual working before filing</td></tr>
+        <tr><td>Trial Balance</td><td>Gateway → Display More Reports → Trial Balance</td><td>F5 to change date range; Alt+F2 for period</td></tr>
+        <tr><td>Ledger History</td><td>Gateway → Accounts Books → Ledger → Select ledger</td><td>Press Enter on any entry to drill into voucher</td></tr>
+        <tr><td>Export to Excel</td><td>From any report → Alt+E → Excel</td><td>Use for BRS, ageing, and MIS preparation</td></tr>
+        <tr><td>Find / Search voucher</td><td>In day book → Ctrl+F → search by invoice no / party name</td><td>Fastest way to find and verify a specific entry</td></tr>
+        <tr><td>Duplicate voucher</td><td>On any voucher → Alt+2</td><td>Useful for recurring entries (same vendor, same amount)</td></tr>
+        <tr><td>Multi-ledger report</td><td>Display → Account Books → Group Summary</td><td>View all debtors / creditors / expenses in one screen</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Excel Tools for Accounting Work</div>
+    <ul class="std">
+      <li><strong>BRS Template:</strong> Pre-built with formulas — paste bank statement, paste Tally bank ledger export, VLOOKUP for matching. Unmatched items auto-highlighted.</li>
+      <li><strong>Ageing Analysis:</strong> Use DATEDIF + SUMIF to create debtor/creditor ageing from Tally export in < 5 minutes.</li>
+      <li><strong>Depreciation Schedule:</strong> Build once per client — Year, Opening WDV, Rate, Depreciation, Closing WDV. Protect cells so rates don't change accidentally.</li>
+      <li><strong>MIS Dashboard:</strong> Power Query pulls Tally export monthly → Pivot tables → Charts → auto-update MIS with minimal effort each month.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- S12: CASE STUDIES -->
+<div class="section" id="s12">
+  <div class="sh"><div class="sh-icon">📚</div><div><h2>Case Studies</h2><p>Real-life scenarios — Problem → Approach → Solution → Takeaway</p></div></div>
+
+  <div class="case-study">
+    <div class="case-study-header"><div class="case-num">1</div><div><strong>GST-Books Mismatch Due to Wrong Voucher Type</strong><br><small style="opacity:0.7;">Trading Client, Surat | Turnover ₹6 Cr | Monthly Filer</small></div></div>
+    <div class="case-study-body">
+      <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>During GSTR-1 preparation, the senior noticed a ₹4.2L difference between Tally's GST Sales register and the manually prepared GSTR-1 working. Investigation revealed that the article had entered 18 purchase return (credit notes from suppliers) as Journal vouchers instead of Debit Note vouchers. As a result, these entries were not captured in Tally's GST purchase return register and were not being deducted from purchases — causing both GST and P&L misstatement.</p></div>
+      <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>All 18 entries were identified in the day book for the month. Each journal entry was deleted and re-entered as Debit Note (Ctrl+F9) with correct GST details. After re-entry, Tally GST report was re-run — the figures now matched the GSTR-1 working. A spot-check on previous months' data revealed 7 more similar errors in prior months — corrected via revised GSTR-1 for those months.</p></div>
+      <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>All corrections were made. A training session was held for the article batch explaining the difference between voucher types. A monthly "voucher type audit" was added to the QC checklist — where the Executive spot-checks 10% of Journal entries to ensure no Journal is being used in place of Purchase/Sales/Debit Note/Credit Note vouchers.</p></div>
+      <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Voucher type selection is not optional — it determines which GST register the entry goes into. Journal entries do not appear in GST sales or purchase registers. A trainee must understand this before being allowed to enter any voucher independently. Introduce a voucher type decision chart for all new articles.</p></div>
+    </div>
+  </div>
+
+  <div class="case-study">
+    <div class="case-study-header"><div class="case-num">2</div><div><strong>Negative Cash Balance — Undetected for 3 Months</strong><br><small style="opacity:0.7;">Retail Client | Cash-heavy business | FY 2024-25</small></div></div>
+    <div class="case-study-body">
+      <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>A retail client's Tally books showed a negative cash balance of ₹2.3L on multiple dates over 3 months. No one had caught this because the trial balance was being reviewed only quarterly. When the senior reviewed at quarter-end, the negative cash balance was immediately visible. Upon investigation: the client's articles were entering cash payments before the corresponding cash receipt was entered — causing the imbalance. Also, some entries that should have been "bank" were incorrectly posted to "cash".</p></div>
+      <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Obtained a complete cash flow statement from Tally for the 3-month period. Cross-referenced with the client's physical cash register and counter receipts. Identified: (a) 14 instances where bank payments were entered as cash payments — altered to correct bank ledger. (b) 6 instances where cash receipt from sales was entered 2-3 days late. After corrections, all negative dates were eliminated. Cash never went below ₹15,000 on any date — which was realistic for this client's business.</p></div>
+      <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>Added a monthly check to the QC checklist: "Generate Tally Day Book for month → filter cash ledger → verify no date shows negative balance." This took < 5 minutes monthly and prevented the issue from recurring. Also implemented a simple rule: "If you see cash going negative even for one day — STOP and escalate immediately before saving the voucher." A negative cash balance is physically impossible in a real business — it always means an entry error.</p></div>
+      <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Cash ledger can never logically go negative — if it does, it means an error exists. This is one of the simplest and most powerful accounting integrity checks available. Run it every month without fail. Catches missing entries, wrong ledgers, and wrong voucher types instantly.</p></div>
+    </div>
+  </div>
+
+  <div class="case-study">
+    <div class="case-study-header"><div class="case-num">3</div><div><strong>Gross Profit Ratio Anomaly — Flagged During Audit</strong><br><small style="opacity:0.7;">Manufacturing Client | Turnover ₹18 Cr | Tax Audit</small></div></div>
+    <div class="case-study-body">
+      <div class="case-section"><div class="case-section-label problem">🔴 PROBLEM</div><p>During tax audit preparation, the partner noticed that the client's Gross Profit ratio had dropped from 22% (prior year) to 11% (current year) — a dramatic fall with no business explanation given by the client. P&L showed purchases at ₹15.8 Cr on sales of ₹18 Cr. Investigation revealed that ₹2.1 Cr of capital expenditure (machinery purchase) had been incorrectly booked as "Purchases" in P&L instead of being capitalised as a Fixed Asset. This was done by the client's own accounts staff — not our firm — but the books had been handed to us for finalisation without this being caught by the executive.</p></div>
+      <div class="case-section"><div class="case-section-label approach">🔵 APPROACH</div><p>Senior identified the machinery purchase invoices (3 invoices totalling ₹2.1 Cr) in the purchase ledger — they clearly stated "CNC Turning Machine" and "Hydraulic Press" — capital items, not raw material. Passed rectification: Dr. Plant & Machinery (Fixed Asset) ₹2.1 Cr / Cr. Purchases A/c ₹2.1 Cr. Computed depreciation on the machinery for the period from purchase date. Revised P&L now showed GP of 22.7% — consistent with prior year. Tax audit report was clean.</p></div>
+      <div class="case-section"><div class="case-section-label solution">🟢 SOLUTION</div><p>The rectification corrected: (a) P&L — profit correctly stated, (b) Balance Sheet — machinery now appearing as asset, (c) Tax computation — depreciation now correctly computed under IT Act, (d) Audit report — no qualification. A "large value purchase review" protocol was introduced: any single purchase invoice > ₹1L must be reviewed by the Executive to determine capital vs revenue nature before entry.</p></div>
+      <div class="case-section"><div class="case-section-label takeaway">⭐ KEY TAKEAWAY</div><p>Capital vs revenue distinction is fundamental and non-negotiable. Capital expenditure = creates an asset of enduring benefit → Fixed Asset, depreciate over life. Revenue expenditure = consumed in the current year → Expense. Any invoice for machinery, equipment, computers, vehicles, furniture, or construction = always flag for senior review before entry. GP ratio comparison year-on-year is a powerful analytical check that catches these errors automatically.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- S13: QUICK REFERENCE -->
+<div class="section" id="s13">
+  <div class="sh"><div class="sh-icon">📝</div><div><h2>Quick Reference</h2><p>Key ratios, golden rules, entry guide, and one-page checklist</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Key Accounting Ratios — For MIS and Review</div>
+    <div class="qr-formula">
+GROSS PROFIT RATIO = (Gross Profit / Net Sales) × 100
+  Good benchmark: Industry-specific; compare year-on-year. Drop > 5% = investigate.
+
+NET PROFIT RATIO = (Net Profit / Net Sales) × 100
+
+CURRENT RATIO = Current Assets / Current Liabilities
+  Ideal: 1.5–2.0. Below 1.0 = liquidity risk.
+
+DEBTOR DAYS = (Debtors / Net Sales) × 365
+  Lower = faster collection. Compare with credit terms given.
+
+CREDITOR DAYS = (Creditors / Purchases) × 365
+  Higher = delaying payment. Check if matching debtor days.
+
+INVENTORY DAYS = (Inventory / COGS) × 365
+  Lower = faster stock turnover. Very high = slow-moving stock risk.
+
+WORKING CAPITAL = Current Assets − Current Liabilities
+
+DEBT-EQUITY RATIO = Total Debt / Shareholders' Equity
+  Above 2:1 = over-leveraged for most SMEs.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Golden Rules — Quick Voucher Decision Guide</div>
+    <table>
+      <thead><tr><th>Transaction Type</th><th>Voucher to Use</th><th>Key Check</th></tr></thead>
+      <tbody>
+        <tr><td>Sale to customer — goods or services</td><td>Sales (F8)</td><td>GST collected? Party ledger created with GSTIN?</td></tr>
+        <tr><td>Purchase from vendor — goods or services</td><td>Purchase (F9)</td><td>ITC eligible? Supplier GSTIN valid? RCM applicable?</td></tr>
+        <tr><td>Cash or cheque received from customer</td><td>Receipt (F6)</td><td>Link to outstanding invoice; narration with cheque/NEFT ref</td></tr>
+        <tr><td>Cash or cheque paid to vendor/expense</td><td>Payment (F5)</td><td>Cash > ₹10K? → Flag 40A(3). TDS applicable?</td></tr>
+        <tr><td>Cash deposited to bank / bank to cash</td><td>Contra (F4)</td><td>Both ledgers must be cash/bank type only</td></tr>
+        <tr><td>Depreciation / provision / accrual / write-off</td><td>Journal (F7)</td><td>Narration must explain what and why; no cash/bank in Journal</td></tr>
+        <tr><td>Goods returned to supplier</td><td>Debit Note (Ctrl+F9)</td><td>Link to original purchase; GST reversal captured</td></tr>
+        <tr><td>Goods returned by customer</td><td>Credit Note (Ctrl+F8)</td><td>Link to original sale; GST output reversal</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">One-Page Monthly Closing Checklist</div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:11px;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px;">Entries & Accuracy</strong>
+        <ul class="checklist">
+          <li>All sales invoices entered and counted</li>
+          <li>All purchase invoices entered; ITC captured</li>
+          <li>No negative cash balance on any date</li>
+          <li>All expense bills entered with narration</li>
+          <li>Salary entry with TDS provision passed</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:11px;color:var(--ink);text-transform:uppercase;letter-spacing:0.5px;">Reconciliations</strong>
+        <ul class="checklist">
+          <li>BRS completed and tallied</li>
+          <li>GST ledgers reconciled with returns</li>
+          <li>TDS payable matched with challans</li>
+          <li>No abnormal ledger balances</li>
+          <li>Trial balance reviewed by senior</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-green"><div class="alert-icon">📞</div><div><strong>Remember:</strong> Every entry you make in Tally has downstream impact on GST returns, TDS returns, and the client's ITR. One wrong entry can trigger a notice. Take 5 extra seconds to verify every voucher before saving. For any entry > ₹5L or any entry you are unsure about — ask before entering. Contact CA Akash Agarwal: <strong>8799999935</strong>.</div></div>
+</div>
+
+  </div><!-- content-area -->
+</div><!-- main -->
+
+<script>
+function showSection(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
